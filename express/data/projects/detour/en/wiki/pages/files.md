@@ -4,7 +4,7 @@ An SFTP tab shows this computer on the left and a server on the right. Open one 
 
 ![SFTP tab: this computer on the left, the server on the right](/api/projects/detour/assets/files.png)
 
-The server side starts in your home folder there, this computer's side in your home folder here. Drag the line between them to make one side wider; double-click it to split the tab in half again.
+The server side starts in your home folder there, this computer's side in your home folder here. Drag the line between them to make one side wider; double-click it to split the tab in half again. When only the server matters, the panel button at the right of this computer's toolbar hides that side and the server takes the whole width; the same button on the server's toolbar brings it back. Detour remembers your choice.
 
 ## Moving around
 
@@ -30,9 +30,9 @@ On this computer's side, **Open** opens a file with its usual app, and **Edit in
 
 ## Selecting and changing files
 
-- **Ctrl+click** adds to the selection, **Shift+click** selects a range, **Ctrl+A** selects everything, **Esc** clears it.
+- Point at a row's icon and tick the box to add it to the selection; while several are selected, every row shows its box. **Ctrl+click** adds to the selection too, **Shift+click** selects a range, **Ctrl+A** selects everything, **Esc** clears it.
 - Right click a row (or use **⋯**) for everything you can do with it. With several items selected, the menu applies to all of them.
-- **F2** renames, **Del** deletes (with a confirmation: deleting on a server can't be undone). Folders are deleted with their contents.
+- **F2** renames, **Del** deletes (with a confirmation: deleting on a server can't be undone). Folders are deleted with their contents. On this computer's side, **Move to trash** (or **Del**) puts files and folders in your system's trash, where you can restore them.
 - **Permissions** sets read, write and execute for owner, group and others, or an octal mode such as `755`.
 - **Copy path** copies the full path. On this computer's side, the folder button in the toolbar makes a new folder.
 

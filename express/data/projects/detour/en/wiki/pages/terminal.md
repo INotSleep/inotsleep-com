@@ -27,7 +27,17 @@ Turn it off in **Settings → Terminal → Highlight output**. Text already on t
 
 ## Split panes
 
-Right-click in the terminal and choose **Split right** or **Split down**, or press **Ctrl+Shift+D** / **Ctrl+Shift+E**. Each pane is its own session to the same host. A tab holds up to 6 panes; drag the dividers to resize them.
+Split the pane you are in with **Ctrl+Shift+D** (right) or **Ctrl+Shift+E** (down), from the terminal's menu, or from the tab's menu (right click on the tab). In the system terminal copy and paste mode a right click copies or pastes, so the terminal's menu opens with **Ctrl+right click**.
+
+Each pane splits on its own, either way, so a tab can hold two panes stacked on the left and one on the right, a 2×2 grid, or any other layout of up to 8 panes. Drag a divider to resize the panes on both sides of it; **Alt+arrow** moves to the pane on that side, and **Ctrl+Shift+W** closes the pane with focus.
+
+- **Split right with...** / **Split down with...** opens another host in the new pane. When the panes of a tab go to different hosts, each shows its host above it.
+- **Move to new tab** takes a pane out into a tab of its own.
+- Drag a terminal tab onto a pane of the tab in front: drop it on a side of the pane (the highlight shows which) and the tab becomes panes there. Drag a tab along the tab bar to reorder, or press **Ctrl+Shift+PgUp** / **PgDn**.
+
+Moving panes and tabs never reconnects: the sessions go on where they are put.
+
+All the keys can be changed in **Settings → Keyboard** (see [Keyboard shortcuts](/projects/detour/wiki/reference/shortcuts)).
 
 ## Search
 

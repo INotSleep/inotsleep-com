@@ -34,9 +34,28 @@ You are the team's **Owner**.
 ## Working in a team
 
 - Switch between your personal vault and teams with the vault switcher. Hosts, keys, snippets and tunnels belong to the vault that's open.
-- **Activity** on the team page lists recent changes and who made them.
 - On team hosts where you have only **View** access, use **Personal login** in the host panel to connect with your own user and key. Your personal login stays in your personal vault.
 - **Sync** on the team page syncs right away; otherwise Detour syncs every 20 seconds and after every edit.
+
+## History
+
+A team keeps every value its records ever had, so an edit or a delete never loses anything.
+
+- The **History** tab of a team lists every change: who made it, from which device and when, and what changed. A change the team didn't accept (made without the right to make it) is marked **Rejected**.
+- **History** in the **⋯** menu of a host, key, snippet or tunnel shows its versions. **Restore this version** brings one back.
+- **Deleted** at the top of the History tab lists deleted records; **Restore** brings one back.
+
+Going back from a change's menu:
+
+| Action | What it does |
+|---|---|
+| **Undo this change** | everything as if that change had never been made |
+| **Go back to this point** | the whole team as it was right after that change |
+| **Undo this device from here** | takes back every change of that device since then, for a lost or stolen device |
+
+Detour first shows what **Comes back**, what **Gets deleted**, and what stays because you have no edit access to it; **Go back** applies it. Going back never rewrites history: it is saved as a new change of yours, which can be undone in turn. Only records you may edit go back; members, roles and access never do.
+
+From the command line: `detour teams log`, `teams history`, `teams deleted` and `teams revert` (see [Command line](/projects/detour/wiki/command-line/cli)).
 
 ## Leaving and removing
 

@@ -74,16 +74,17 @@ A host is named by its name or its id. A name that matches several hosts is an e
 ## Groups
 
 ```bash
-detour groups ls                                # in order, with the proxy and login each gives
+detour groups ls                                # in order, with the way and login each gives
 detour groups add Databases
 detour groups move Databases --before Web       # or --last
 detour hosts move db1 --group Databases --before db2
 detour -T acme groups ls --mine                 # your own grouping of a team's hosts
 detour -T acme groups set Production --proxy my-vpn --user vlad --key laptop
 detour -T acme groups set Production --team-proxy office   # for everyone in the team
+detour -T acme groups set Production --proxy bastion       # through a host of the vault as a jump host
 ```
 
-`rename` and `rm` work like `add`; `--mine` works with all of them and with `hosts move`. [Groups of hosts](/projects/detour/wiki/everyday/groups) says which proxy and login a host ends up with.
+`rename` and `rm` work like `add`; `--mine` works with all of them and with `hosts move`. [Groups of hosts](/projects/detour/wiki/everyday/groups) says which proxy or jump host and which login a host ends up with.
 
 ## Working on a host
 
@@ -120,6 +121,8 @@ detour keys gen laptop                  # ed25519 by default; prints the public 
 detour keys gen ci --type rsa --passphrase
 detour keys import ~/.ssh/id_ed25519
 detour keys export laptop -o ~/.ssh/laptop
+detour keys cert add laptop ~/.ssh/laptop-cert.pub   # its OpenSSH certificate
+detour keys cert rm laptop
 
 detour snippets add disk -- df -h
 detour snippets run disk web
@@ -186,6 +189,20 @@ detour -T acme teams access web Alice secret
 detour -T acme ls                 # the team's hosts
 ```
 
+The team's history:
+
+```bash
+detour -T acme teams log --limit 20          # what changed, by whom, from which device
+detour -T acme teams history web             # every version of a host, key, snippet or tunnel
+detour -T acme teams deleted                 # deleted records that can come back
+detour -T acme teams revert --restore web    # bring one back
+detour -T acme teams revert --undo <entry>   # as if that entry had never been written
+detour -T acme teams revert --after <entry>  # the whole team as it was right after it
+detour -T acme teams revert --device <id>    # take back every entry of a lost device
+```
+
+`teams revert` shows what changes and asks first (`--yes` doesn't); the result is a new entry that can be undone too. Entries and device ids come from `teams log`.
+
 `teams create <place> --name Acme --me Alice` makes a team in an empty folder or repository and shows its recovery key once; `teams recover <place> --me Alice` takes a team back with that key. `-T acme teams token` sets a new token for the team's repository.
 
 `-T` (`--team`) works with every command: `detour -T acme exec web -- uptime`.
@@ -196,7 +213,7 @@ detour -T acme ls                 # the team's hosts
 
 `--data-dir` (or `DETOUR_DATA_DIR`) uses another vault folder, for example a test vault beside your real one.
 
-Messages and help are in English or Russian, as your system is; `DETOUR_LANG=en` or `ru` picks one.
+Messages and help are in the language of your system: English, Russian, Ukrainian, German, Spanish, Portuguese or Chinese; `DETOUR_LANG` (`en`, `ru`, `uk`, `de`, `es`, `pt`, `zh`) picks one.
 
 ## Everything
 
@@ -209,9 +226,9 @@ Messages and help are in English or Russian, as your system is; `DETOUR_LANG=en`
 | `ssh`, `exec`, `cp`, `files ls / mkdir / rm / mv / chmod` | working on a host |
 | `tunnels ls / up / down` | tunnels |
 | `proxies ls / add / rm / check / export` | [proxies](#proxies) |
-| `keys ls / gen / import / export / rm` | keys |
+| `keys ls / gen / import / export / rm`, `keys cert add / rm` | keys and their certificates |
 | `snippets ls / add / rm / run` | snippets |
 | `sync`, `sync enable / join / add-device / recovery-key / token / disable` | [sync between your devices](#sync-between-your-devices) |
 | `github`, `github login / logout` | signing in with GitHub |
-| `id`, `teams ls / create / join / recover / sync / members / add / remove / role / access / token / leave` | [teams](#teams) |
+| `id`, `teams ls / create / join / recover / sync / members / add / remove / role / access / token / leave`, `teams log / history / deleted / revert` | [teams](#teams) |
 | `approve`, `agents ls / add / edit / revoke`, `mcp …` | [AI agents](/projects/detour/wiki/command-line/agents) |

@@ -8,7 +8,7 @@ Download the installer for your system from the [latest release](https://github.
 | macOS (Apple Silicon and Intel) | `Detour_<version>_universal.dmg` |
 | Debian, Ubuntu and derivatives | `Detour_<version>_amd64.deb` |
 | Fedora, openSUSE and other RPM systems | `Detour-<version>-1.x86_64.rpm` |
-| Any other Linux | `Detour_<version>_amd64.AppImage` |
+| Any other Linux | `Detour_<version>_amd64.AppImage`, or the Flatpak `Detour_<version>_x86_64.flatpak` |
 
 The installers also put the `detour` [command line](/projects/detour/wiki/command-line/cli) on your `PATH`. For a server without a desktop, the release has it alone: `detour-cli-<version>-<system>`.
 
@@ -48,6 +48,17 @@ Make the file executable and run it:
 chmod +x Detour_*_amd64.AppImage
 ./Detour_*_amd64.AppImage
 ```
+
+## Flatpak
+
+Install the file from the release; Flatpak fetches the GNOME runtime from Flathub if you don't have it:
+
+```bash
+flatpak install --user Detour_0.7.0_x86_64.flatpak
+flatpak run io.github.INotSleep.Detour
+```
+
+In the sandbox Detour can't update itself: install the new release's file the same way. **Settings → Command line** puts `detour` on your `PATH` as a script that runs it through `flatpak run`.
 
 ## Updates
 

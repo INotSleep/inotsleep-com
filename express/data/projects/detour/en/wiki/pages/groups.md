@@ -16,23 +16,23 @@ In a team, a switch above the list picks how its hosts are grouped:
 
 | View | What it is |
 |---|---|
-| **Shared** | the team's groups, the same for everyone. Whoever has **Edit** on a group (owners and admins) renames it, moves it and sets its proxy; moving a host needs **Edit** on the host |
+| **Shared** | the team's groups, the same for everyone. Whoever has **Edit** on a group (owners and admins) renames it, moves it and sets the way to its hosts; moving a host needs **Edit** on the host |
 | **Mine** | your own groups of the team's hosts. Only you see them; they're synced between your devices |
 
-The first time you open **Mine**, it's a copy of the shared groups, and from then on it's yours to change: anyone in the team can arrange their own view, whatever their access. Hosts you haven't put in a group of yours are listed after your groups, under their shared groups; dragging one of them, or its group, makes it yours. Deleting a group of yours puts its hosts back there.
+The first time you open **Mine**, it's a copy of the shared groups, and from then on it's yours to change: anyone in the team can arrange their own view, whatever their access. **Mine** shows only your groups, then your own **No group**: the hosts you haven't put in a group of yours, in your order. New hosts of the team land at its end. Deleting a group of yours puts its hosts back there. **New group** next to **Shared | Mine** starts a group of yours.
 
 Each device remembers which view it showed last.
 
 ## A group's settings
 
-**Settings** in a group's menu gives its hosts a proxy and a login:
+**Settings** in a group's menu gives its hosts a way to go and a login:
 
 | Setting | What it does |
 |---|---|
-| **Proxy** | your proxy for the group's hosts: one of your own or one of the team's |
+| **Via** | how you reach the group's hosts: a proxy of your own or of the team's, or a host of the same vault as a jump host (a bastion) |
 | **User** | your user name on its hosts |
 | **Login** | **My key**, **Password** or **ssh-agent** |
-| **Proxy for the whole team** | shared groups, for those who can change them: the proxy everyone's connections to its hosts go through when a host has no way of its own |
+| **Via, for the whole team** | shared groups, for those who can change them: the proxy or jump host everyone's connections to its hosts go through when a host has no way of its own |
 
 Everything but the last is yours alone: it stays in your personal vault, is synced between your devices, and the team doesn't see it. A password is kept encrypted like any other.
 
@@ -40,22 +40,22 @@ In your personal vault every group is yours, so its settings work the same way.
 
 ### Which one is used
 
-The proxy and the login are each looked up on their own, top to bottom, and the first level that has one is used:
+The way and the login are each looked up on their own, top to bottom, and the first level that has one is used:
 
 1. Your settings of the group of **Mine** the host is in; if it's in none of yours or that group has none, your settings of its shared group.
 2. The host itself: your [personal login](/projects/detour/wiki/sync-and-teams/teams) or the shared one, its proxy or jump host.
-3. The shared group's **Proxy for the whole team**.
+3. The shared group's **Via, for the whole team**.
 
-With no proxy at any level, the host is reached directly.
+With none at any level, the host is reached directly. A group's jump host is never used for the jump host itself, and one that was deleted is ignored. The host panel shows the way under the host, and [ssh config export](/projects/detour/wiki/getting-started/export) writes it as `ProxyJump`.
 
-So a group of yours with your own VPN takes all its hosts through it, whatever the team set; and a team can send every host of a group through its office proxy without editing each host.
+So a group of yours with your own VPN takes all its hosts through it, whatever the team set; and a team can send every host of a group through its office proxy or bastion without editing each host.
 
 The host's panel shows what comes from a group: next to **Via** or **User** it names the group.
 
 ## Command line
 
 ```bash
-detour groups ls                          # groups in order, with the proxy and login they give
+detour groups ls                          # groups in order, with the way and login they give
 detour groups add Databases
 detour groups rename Databases DB
 detour groups move DB --before Web        # or --last
@@ -76,6 +76,7 @@ A group's settings:
 detour -T acme groups set Production --proxy my-vpn --user vlad --key laptop
 detour -T acme groups set Fav --mine --agent
 detour -T acme groups set Production --team-proxy office   # for everyone
+detour -T acme groups set Production --proxy bastion       # a host's name: through it as a jump host
 detour -T acme groups set Production --proxy none --no-login
 ```
 

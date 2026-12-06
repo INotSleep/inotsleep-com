@@ -7,7 +7,7 @@ Open **Settings** at the bottom of the sidebar. Changes apply at once. **Collaps
 | Setting | Options |
 |---|---|
 | Theme | **System** (Detour Dark or Light, as your system is), or any theme. See [Themes](#themes) |
-| Language | System, English, Русский. System picks Russian if it's among your system languages, English otherwise |
+| Language | System, or one of: English, Deutsch, Español, Português (Brasil), Русский, Українська, 简体中文. System picks the first of your system languages Detour has, English otherwise |
 
 ## Terminal
 
@@ -18,6 +18,12 @@ Open **Settings** at the bottom of the sidebar. Changes apply at once. **Collaps
 | Scrollback | How many lines a terminal keeps: 1,000 to 50,000 |
 | Copy and paste | **Right click, Ctrl+C and Ctrl+V** (like your system terminal) or **Ctrl+Shift+C and Ctrl+Shift+V** (like Termius). See [Terminal](/projects/detour/wiki/everyday/terminal) |
 | Highlight output | On by default: colours the prompt, addresses, paths, sizes and status words in output that has no colours of its own. See [Highlighted output](/projects/detour/wiki/everyday/terminal#highlighted-output) |
+
+## Keyboard
+
+| Setting | What it does |
+|---|---|
+| Shortcuts | **Change** opens the list of every shortcut, with search: click one and press new keys. See [Keyboard shortcuts](/projects/detour/wiki/reference/shortcuts) |
 
 ## Files
 

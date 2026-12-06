@@ -118,3 +118,5 @@ When you allow a request, the agent's `detour mcp` gets a token and keeps it whi
 | `list_tunnels`, `start_tunnel`, `stop_tunnel` | tunnels |
 | `list_snippets`, `run_snippet` | snippets |
 | `add_host`, `update_host`, `remove_host`, `add_snippet`, `remove_snippet`, `generate_key`, `sync_now` | the vault |
+
+Each tool tells the AI client what it does: the lists, `read_file`, `list_dir` and `read_screen` only read; commands, input, writing, uploading, renaming, removing, `chmod` and changing or removing saved hosts, tunnels and snippets can change or delete things. Clients use this to decide what to ask you about.

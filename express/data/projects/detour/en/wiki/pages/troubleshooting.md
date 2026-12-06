@@ -59,6 +59,7 @@
 | (agent) Detour has not confirmed this server's key | Connect to the host once yourself in Detour and confirm its key; an agent can't. |
 | (agent) The host's login needs a password or passphrase Detour has not saved | Save the password for the host in Detour. Agents never type one. |
 | (agent) Nobody approved the command in time | Watch the Detour window, or run `detour approve`, while the agent works with **Open terminals**; or give it **Run commands without asking**. |
+| (Codex) MCP tool call requires approval, but approval policy is never | Codex is set to never ask, and refuses the tools it would ask about. Set the chat's approvals to ask (Detour still asks you in its window for hosts and commands). From 0.5.1 tools that only read, such as `list_hosts` and `read_file`, run without asking in Codex. |
 
 ## Updates
 

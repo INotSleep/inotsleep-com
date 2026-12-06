@@ -30,6 +30,13 @@ Edits made on different devices at the same time merge field by field; if the sa
 
 Teams kept in a Git repository connect on your other devices by themselves. A team kept in a folder shows as **Not connected** until you point it at its folder on that device (**Choose folder**).
 
+## Safeguards
+
+- When the storage has lost or altered changes (a folder restored from an old backup, a repository rewritten), sync stops with **Paused: the storage lost or altered changes** instead of taking that state over your vault.
+- When another device deleted many records at once, sync holds the deletions here and shows **Deleted on another device**: **Delete here too** applies them.
+- A device that already has hosts and keys of its own asks before adding them to a synced vault: **Add and connect**.
+- A code from **Another device** works once.
+
 ## Status and problems
 
 The sidebar shows when the vault last synced. **Sync** in Settings syncs right away. If the storage can't be reached, or a repository's token or server key changed, the status says so and offers the fix (**New token** or **Check GitHub access**, **Replace server key**).
