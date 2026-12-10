@@ -1,4 +1,4 @@
-![Importing a key, adding a host, connecting, splitting the terminal and browsing files](/api/projects/detour/assets/demo.gif)
+![Connecting to a server, running commands, opening its files below the terminal and giving a teammate access to a host](/api/projects/detour/assets/demo.gif)
 
 Hosts, keys and passwords are shared through a Git repository or a folder you already have, encrypted end to end and signed on every change. Runs on macOS, Windows and Linux.
 
